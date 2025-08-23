@@ -32,18 +32,18 @@ const Home = () => {
             );
 
             if (response.data) {
-                setDoashboardData(response.data);
+                setDashboardData(response.data);
             }
-         } catch (error) {
+        } catch (error) {
             console.log("Something went wrong. Please try again.", error)
-         } finally {
+        } finally {
             setLoading(false);
-         }
+        }
     };
 
     useEffect(() => {
         fetchDashboardData();
-        return () => {};
+        return () => { };
     }, []);
 
 
