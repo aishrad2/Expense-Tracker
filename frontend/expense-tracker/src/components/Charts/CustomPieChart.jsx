@@ -23,19 +23,19 @@ const CustomPieChart = ({ data, label, totalAmount, colors, showTextAnchor }) =>
         innerRadius={100}
         labelLine={false}
       >
-        {data.map((entry, index)=> (
+        {data.map((entry, index) => (
           <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
         ))}
       </Pie>
-      <Tooltip content={<CustomTooltip/>} />
-      <Legend content={<CustomLegend/>}/>
+      <Tooltip content={<CustomTooltip />} />
+      <Legend content={<CustomLegend />} />
 
       {showTextAnchor && (
         <>
           <text
             x="50%"
             y="50%"
-            hy={-25}
+            dy={-25}
             textAnchor="middle"
             fill="#666"
             fontSize="14px"

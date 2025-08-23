@@ -32,18 +32,18 @@ const Home = () => {
             );
 
             if (response.data) {
-                setDoashboardData(response.data);
+                setDashboardData(response.data);
             }
-         } catch (error) {
+        } catch (error) {
             console.log("Something went wrong. Please try again.", error)
-         } finally {
+        } finally {
             setLoading(false);
-         }
+        }
     };
 
     useEffect(() => {
         fetchDashboardData();
-        return () => {};
+        return () => { };
     }, []);
 
 
@@ -57,7 +57,6 @@ const Home = () => {
                         value={addThousandsSeparator(dashboardData?.totalBalance || 0)}
                         color="bg-primary"
                     />
-
                     <InfoCard
                         icon={<LuWalletMinimal />}
                         label="Total Income"
@@ -74,7 +73,7 @@ const Home = () => {
                 </div> */}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                    <RecentTransactions
+                    {/* <RecentTransactions
                         transactions={dashboardData?.recentTransactions}
                         onSeeMore={() => navigate("/expense")}
                     />
@@ -83,7 +82,7 @@ const Home = () => {
                         totalBalance={dashboardData?.totalBalance || 0}
                         totalIncome={dashboardData?.totalIncome || 0}
                         totalExpense={dashboardData?.totalExpense || 0}
-                    />
+                    /> */}
                 </div>
             </div>
         </DashboardLayout>
