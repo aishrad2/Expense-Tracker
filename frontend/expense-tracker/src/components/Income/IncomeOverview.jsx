@@ -3,7 +3,7 @@ import {LuPlus} from "react-icons/lu";
 import CustomBarChart from "../Charts/CustomBarChart.jsx";
 import { prepareIncomeBarChartData } from '../../utils/helper';
 
-const IncomeOverview = ({ tranactions, onAddIncome }) => {
+const IncomeOverview = ({ transactions, onAddIncome }) => {
   const [chartData, setChartData] = useState([])
 
   useEffect(() => {

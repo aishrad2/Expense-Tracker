@@ -31,7 +31,7 @@ export const addThousandsSeparator = (num) =>{
 };
 
 export const prepareIncomeBarChartData = (data = []) => {
-    const sortedData = [...data].sort((a, b) => new Data(a.date) - new Date(b.date));
+    const sortedData = [...data].sort((a, b) => new Date(a.date) - new Date(b.date));
 
     const chartData = sortedData.map((item) => ({
         month: moment(item?.date).format('Do MMM'),
