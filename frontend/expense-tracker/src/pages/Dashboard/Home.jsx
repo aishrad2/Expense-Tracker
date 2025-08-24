@@ -95,6 +95,7 @@ const Home = () => {
                     <Last30DaysExpenses
                         data={dashboardData?.last30DaysExpenses?.transactions || []}
                         onSeeMore={() => navigate("/expense")}
+                    />
                     <RecentIncomeWithChart
                         data={dashboardData?.last60DaysIncome?.transactions?.slice(0, 4) || []}
                         totalIncome={dashboardData?.totalIncome || 0}
