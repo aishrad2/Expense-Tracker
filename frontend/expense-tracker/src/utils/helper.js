@@ -19,7 +19,7 @@ export const getInitials = (name) => {
     return initials.toUpperCase();
 };
 
-export const addThousandsSeparator = (num) =>{
+export const addThousandsSeparator = (num) => {
     if (num == null || isNaN(num)) return "";
 
     const [integerPart, fractionalPart] = num.toString().split(".");
@@ -30,6 +30,12 @@ export const addThousandsSeparator = (num) =>{
         : formattedInteger;
 };
 
+export const prepareExpenseBarChartData = (data = []) => {
+    const chartData = data.map((item) => ({
+        category: item?.category,
+        amount: item?.amount,
+    }));
+    return chartData
 export const prepareIncomeBarChartData = (data = []) => {
     const sortedData = [...data].sort((a, b) => new Date(a.date) - new Date(b.date));
 

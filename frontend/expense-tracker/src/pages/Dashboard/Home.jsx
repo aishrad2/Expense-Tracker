@@ -8,6 +8,8 @@ import axiosInstance from '../../utils/axiosInstance';
 import InfoCard from '../../components/Cards/InfoCard';
 import RecentTransactions from '../../components/Dashboard/RecentTransactions';
 import FinanceOverview from '../../components/Dashboard/FinanceOverview';
+import ExpenseTransactions from '../../components/Dashboard/ExpenseTransactions';
+import Last30DaysExpenses from '../../components/Dashboard/Last30DaysExpenses';
 
 import { LuHandCoins, LuWalletMinimal } from "react-icons/lu";
 import { IoMdCard } from "react-icons/io";
@@ -86,6 +88,13 @@ const Home = () => {
                         totalExpense={dashboardData?.totalExpense || 0}
                     />
 
+                    <ExpenseTransactions
+                        transactions={dashboardData?.last30DaysExpenses?.transactions || []}
+                    />
+
+                    <Last30DaysExpenses
+                        data={dashboardData?.last30DaysExpenses?.transactions || []}
+                        onSeeMore={() => navigate("/expense")}
                     <RecentIncomeWithChart
                         data={dashboardData?.last60DaysIncome?.transactions?.slice(0, 4) || []}
                         totalIncome={dashboardData?.totalIncome || 0}
