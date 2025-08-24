@@ -92,7 +92,7 @@ const Home = () => {
                     />
 
                     <RecentIncome
-                        transations={dashboardData?.last60DaysIncome?.transactions || []}
+                        transactions={dashboardData?.last60DaysIncome?.transactions || []}
                         onSeeMore={() => navigate("/income")}
                     />
                 </div>

@@ -1,4 +1,4 @@
-import React, {useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import DashboardLayout from '../../components/Layout/DashboardLayout';
 import IncomeOverview from '../../components/Income/IncomeOverview';
 import axiosInstance from '../../utils/axiosInstance';
@@ -20,7 +20,7 @@ const Income = () => {
         data: null,
     });
 
-    const [openAllIncomeModal, setOpenAddIncomeModal] = useState(true);
+    const [openAllIncomeModal, setOpenAddIncomeModal] = useState(false);
 
 
     // Get All Income Details
@@ -29,14 +29,14 @@ const Income = () => {
 
         setLoading(true);
 
-        try{
+        try {
             const response = await axiosInstance.get(
                 `${API_PATHS.INCOME.GET_ALL_INCOME}`
             );
-            if (response.data){
+            if (response.data) {
                 setIncomeData(response.data);
             }
-        } catch (errr) {
+        } catch (error) {
             console.log("Something went wrong. Please try again.", error);
         } finally {
             setLoading(false);
@@ -84,7 +84,7 @@ const Income = () => {
 
     // Delete Income
     const deleteIncome = async (id) => {
-        try{
+        try {
             await axiosInstance.delete(API_PATHS.INCOME.DELETE_INCOME(id))
 
             setOpenDeleteAlert({ show: false, data: null });
@@ -126,7 +126,7 @@ const Income = () => {
     useEffect(() => {
         fetchIncomeDetails();
 
-        return () => {};
+        return () => { };
     }, []);
 
 
@@ -160,7 +160,7 @@ const Income = () => {
 
                 <Modal
                     isOpen={openDeleteAlert.show}
-                    onClose={() => setOpenDeleteAlert({ show: false, data: null})}
+                    onClose={() => setOpenDeleteAlert({ show: false, data: null })}
                     title="Delete Income"
                 >
                     <DeleteAlert
