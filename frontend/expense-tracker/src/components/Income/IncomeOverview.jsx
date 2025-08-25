@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react'
-import {LuPlus} from "react-icons/lu";
+import React, { useEffect, useState } from 'react'
+import { LuPlus } from "react-icons/lu";
 import CustomBarChart from "../Charts/CustomBarChart.jsx";
 import { prepareIncomeBarChartData } from '../../utils/helper';
 
@@ -11,7 +11,7 @@ const IncomeOverview = ({ transactions, onAddIncome }) => {
 
     setChartData(result);
 
-    return () => {};
+    return () => { };
   }, [transactions]);
   return (
     <div className="card">
@@ -30,10 +30,10 @@ const IncomeOverview = ({ transactions, onAddIncome }) => {
       </div>
 
       <div className="mt-10">
-        <CustomBarChart data={chartData}/>
+        <CustomBarChart data={chartData} />
       </div>
     </div>
-    
+
   )
 }
 
